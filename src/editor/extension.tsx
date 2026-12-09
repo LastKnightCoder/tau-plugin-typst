@@ -4,6 +4,7 @@ import {
   defineEditorExtension,
   insertSourceBlock,
   sourceBlockParagraphBehavior,
+  type EditorDragPreviewData,
 } from "@tau/plugins";
 import { TypstBlock } from "./TypstBlock";
 import { t } from "../i18n";
@@ -18,7 +19,14 @@ export const typstExtension = defineEditorExtension({
       dataVersion: 1,
       collaboration: { textFields: ["content"] },
       kind: "block",
-      drag: true,
+      drag: {
+        self: true,
+        children: true,
+        preview: (element): EditorDragPreviewData =>
+          element.content.trim()
+            ? { label: "Typst", text: element.content, variant: "code", icon: "math" }
+            : { label: "Typst", icon: "math" },
+      },
       isVoid: true,
       isEmpty: element => !element.content,
       render: props => <TypstBlock {...props} />,
